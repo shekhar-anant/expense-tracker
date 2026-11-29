@@ -94,6 +94,14 @@
 
 .hero .hero-btn:hover { background: var(--accent); }
 
+/* "See how it works" is a <button>, so reset browser defaults */
+.hero button.hero-btn {
+    border: none;
+    font-family: inherit;
+    line-height: inherit;
+    cursor: pointer;
+}
+
 /* Dashboard mock ---------------------------------------------------- */
 
 .hero .hero-visual {
@@ -205,6 +213,81 @@
 .hero .mock-fill-travel { background: #4a86d6; }
 .hero .mock-fill-bills  { background: #7f72d4; }
 
+/* ------------------------------------------------------------------ */
+/* "See how it works" video modal                                      */
+/* ------------------------------------------------------------------ */
+
+.video-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    background: rgba(15, 15, 15, 0.72);
+    animation: video-modal-fade 0.2s ease;
+}
+
+.video-modal[hidden] { display: none; }
+
+.video-modal-dialog {
+    position: relative;
+    width: 100%;
+    max-width: 900px;
+    background: var(--paper-card);
+    border-radius: var(--radius-lg);
+    padding: 0.75rem;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+
+.video-modal-frame {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: var(--ink);
+}
+
+.video-modal-frame iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.video-modal-close {
+    position: absolute;
+    top: -1rem;
+    right: -1rem;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: var(--paper-card);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    transition: background 0.2s, color 0.2s;
+}
+
+.video-modal-close:hover {
+    background: var(--ink);
+    color: #fff;
+}
+
+@keyframes video-modal-fade {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
 /* Responsive -------------------------------------------------------- */
 
 @media (max-width: 900px) {
@@ -224,4 +307,7 @@
     .hero .mock-categories { padding: 1.1rem; }
     .hero .mock-cat-row { gap: 1rem; }
     .hero .mock-cat-name { font-size: 1rem; width: 3.5rem; }
+    .video-modal { padding: 1rem; }
+    .video-modal-dialog { padding: 0.5rem; }
+    .video-modal-close { top: -0.75rem; right: -0.5rem; width: 36px; height: 36px; }
 }
